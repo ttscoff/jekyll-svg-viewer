@@ -1,0 +1,78 @@
+{
+  "en": {
+    "zoom_in": "Zoom In",
+    "zoom_in_title": "Zoom In (Ctrl +)",
+    "zoom_out": "Zoom Out",
+    "zoom_out_title": "Zoom Out (Ctrl -)",
+    "reset_zoom": "Reset Zoom",
+    "center_view": "Center View",
+    "copy_center": "Copy Center",
+    "copy_center_title": "Copy current center coordinates",
+    "instruction_click": "Cmd/Ctrl-click to zoom in, Option/Alt-click to zoom out.",
+    "instruction_scroll": "Scroll up to zoom in, scroll down to zoom out.",
+    "instruction_drag_scroll": "Drag to pan around the image while scrolling zooms.",
+    "instruction_drag": "Drag to pan around the image.",
+    "zoom_slider_label": "Zoom level"
+  },
+  "de": {
+    "zoom_in": "Vergrößern",
+    "zoom_in_title": "Vergrößern (Strg +)",
+    "zoom_out": "Verkleinern",
+    "zoom_out_title": "Verkleinern (Strg -)",
+    "reset_zoom": "Zoom zurücksetzen",
+    "center_view": "Ansicht zentrieren",
+    "copy_center": "Zentrum kopieren",
+    "copy_center_title": "Aktuelle Mittelpunktkoordinaten kopieren",
+    "instruction_click": "Mit Cmd/Strg-Klick vergrößern, mit Wahltaste/Alt-Klick verkleinern.",
+    "instruction_scroll": "Nach oben scrollen zum Vergrößern, nach unten scrollen zum Verkleinern.",
+    "instruction_drag_scroll": "Ziehen zum Schwenken, während scrollen zoomt.",
+    "instruction_drag": "Ziehen zum Schwenken des Bildes.",
+    "zoom_slider_label": "Zoomstufe"
+  },
+  "es": {
+    "zoom_in": "Acercar",
+    "zoom_in_title": "Acercar (Ctrl +)",
+    "zoom_out": "Alejar",
+    "zoom_out_title": "Alejar (Ctrl -)",
+    "reset_zoom": "Restablecer zoom",
+    "center_view": "Centrar vista",
+    "copy_center": "Copiar centro",
+    "copy_center_title": "Copiar las coordenadas del centro actual",
+    "instruction_click": "Cmd/Ctrl-clic para acercar, Opción/Alt-clic para alejar.",
+    "instruction_scroll": "Desplaza hacia arriba para acercar, hacia abajo para alejar.",
+    "instruction_drag_scroll": "Arrastra para desplazarte por la imagen mientras el desplazamiento hace zoom.",
+    "instruction_drag": "Arrastra para desplazarte por la imagen.",
+    "zoom_slider_label": "Nivel de zoom"
+  },
+  "fr": {
+    "zoom_in": "Zoom avant",
+    "zoom_in_title": "Zoom avant (Ctrl +)",
+    "zoom_out": "Zoom arrière",
+    "zoom_out_title": "Zoom arrière (Ctrl -)",
+    "reset_zoom": "Réinitialiser le zoom",
+    "center_view": "Centrer la vue",
+    "copy_center": "Copier le centre",
+    "copy_center_title": "Copier les coordonnées du centre actuel",
+    "instruction_click": "Cliquer avec Cmd/Ctrl pour zoomer, cliquer avec Option/Alt pour dézoomer.",
+    "instruction_scroll": "Faites défiler vers le haut pour zoomer, vers le bas pour dézoomer.",
+    "instruction_drag_scroll": "Faites glisser pour vous déplacer dans l’image pendant que le défilement effectue un zoom.",
+    "instruction_drag": "Faites glisser pour vous déplacer dans l’image.",
+    "zoom_slider_label": "Niveau de zoom"
+  },
+  "it": {
+    "zoom_in": "Zoom avanti",
+    "zoom_in_title": "Zoom avanti (Ctrl +)",
+    "zoom_out": "Zoom indietro",
+    "zoom_out_title": "Zoom indietro (Ctrl -)",
+    "reset_zoom": "Reimposta zoom",
+    "center_view": "Centra vista",
+    "copy_center": "Copia centro",
+    "copy_center_title": "Copia le coordinate del centro attuale",
+    "instruction_click": "Cmd/Ctrl-clic per ingrandire, Option/Alt-clic per ridurre.",
+    "instruction_scroll": "Scorri verso l’alto per ingrandire, verso il basso per ridurre.",
+    "instruction_drag_scroll": "Trascina per spostarti nell’immagine mentre lo scorrimento esegue lo zoom.",
+    "instruction_drag": "Trascina per spostarti nell’immagine.",
+    "zoom_slider_label": "Livello di zoom"
+  }
+}
+

@@ -1,0 +1,22 @@
+title: SVG Viewer Demo
+description: Minimal site demonstrating the jekyll-svg-viewer plugin.
+baseurl: ""
+url: "http://localhost:4000"
+
+plugins:
+  - jekyll-svg-viewer
+
+svg_viewer:
+  defaults:
+    height: "65vh"
+    zoom: "120"
+    min_zoom: "25"
+    max_zoom: "400"
+    zoom_step: "10"
+    controls_position: "bottom"
+    controls_buttons: "both,aligncenter,zoom_in,zoom_out,reset,center"
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+
