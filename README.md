@@ -1,15 +1,21 @@
 # jekyll-svg-viewer
 
-`jekyll-svg-viewer` brings the **WP SVG Viewer** frontend to static Jekyll sites. It ships a Liquid tag for rendering interactive SVG diagrams, automatically injects the required JavaScript/CSS, mirrors the shortcode options from the WordPress plugin, and includes a standalone preset builder page for crafting configurations.
+`jekyll-svg-viewer` brings the **WP SVG Viewer** frontend to static Jekyll sites. It ships a Liquid tag for rendering interactive SVG diagrams, automatically injects the required JavaScript/CSS, mirrors the shortcode options from the WordPress plugin, and includes a standalone preset builder page for crafting configurations. Source code lives at [github.com/ttscoff/jekyll-svg-viewer](https://github.com/ttscoff/jekyll-svg-viewer).
 
 ## Installation
 
-1. Add the gem to your Jekyll site:
+1. Add the published gem to your Jekyll site:
 
    ```ruby
    # Gemfile
-   gem "jekyll-svg-viewer", github: "ttscoff/jekyll-svg-viewer"
+   gem "jekyll-svg-viewer"
    ```
+
+   > Need the latest unreleased changes? Point Bundler at GitHub instead:
+   >
+   > ```ruby
+   > gem "jekyll-svg-viewer", github: "ttscoff/jekyll-svg-viewer"
+   > ```
 
 2. Enable the plugin:
 
@@ -19,7 +25,7 @@
      - jekyll-svg-viewer
    ```
 
-3. Build or serve your site as usual (`bundle exec jekyll build` or `bundle exec jekyll serve`). The viewer assets are copied into `_site/assets/svg-viewer/` as part of the build.
+3. Run `bundle install`, then build or serve your site as usual (`bundle exec jekyll build` / `bundle exec jekyll serve`). The viewer assets are copied into `_site/assets/svg-viewer/` as part of the build.
 
 ## Liquid Tag Usage
 
@@ -67,6 +73,12 @@ svg_viewer:
 
 Only fields you override are required. `src`, `center_x`, and `center_y` remain per-tag settings.
 
+## Screenshots
+
+![Preset Editor](images/preset-editor.jpg "Preset Editor")
+
+![Front End Rendering](images/front-end.jpg "Front End Rendering")
+
 ## Localized Assets & Automatic Injection
 
 The gem copies the viewer script, stylesheet, and localization JSON into `_site/assets/svg-viewer/`. Whenever a page renders `{% svg_viewer %}`, the plugin:
@@ -96,4 +108,3 @@ This is the quickest way to dial in viewer options without memorizing every attr
 ## License
 
 MIT © Brett Terpstra
-

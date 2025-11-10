@@ -4,6 +4,15 @@ require 'rake/clean'
 require 'rubygems'
 require 'rubygems/package_task'
 
+spec = Gem::Specification.load('jekyll-svg-viewer.gemspec')
+
+Gem::PackageTask.new(spec) do |pkg|
+  pkg.need_tar = false
+end
+
+CLEAN.include('pkg')
+CLOBBER.include('pkg')
+
 desc 'Development version check'
 task :ver do
   gver = `git ver`
