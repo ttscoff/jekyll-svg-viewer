@@ -13,12 +13,20 @@
   --svg-viewer-button-hover: #005a87;
   --svg-viewer-button-border: #0073aa;
   --svg-viewer-button-text: #fff;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  contain: layout inline-size;
+  margin-bottom: 1em;
 }
 
 .svg-viewer-main {
   display: flex;
   flex-direction: column;
   gap: 0;
+  width: 100%;
+  min-width: 0;
+  contain: inline-size;
 }
 
 .svg-viewer-main.controls-position-bottom {
@@ -45,6 +53,8 @@
 
 .svg-viewer-main > .svg-container {
   flex: 1 1 auto;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .svg-viewer-title,
@@ -345,6 +355,8 @@
 .svg-container {
   flex: 0 0 auto;
   width: 100%;
+  max-width: 100%;
+  min-width: 0;
   overflow: auto;
   background-color: #fff;
   position: relative;
@@ -374,11 +386,15 @@
   display: inline-block;
   transform-origin: top left;
   transition: none;
+  width: 100%;
+  max-width: 100%;
 }
 
 .svg-container svg {
   display: block;
   background-color: #f3f3f3;
+  width: 100%;
+  height: auto;
 }
 
 /* Responsive adjustments */

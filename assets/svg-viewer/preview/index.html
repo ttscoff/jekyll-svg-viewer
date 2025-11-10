@@ -1,172 +1,178 @@
 <!DOCTYPE html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <title>SVG Viewer Preset Builder</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="stylesheet" href="{{ site.baseurl }}/assets/svg-viewer/css/svg-viewer.css" />
-    <link rel="stylesheet" href="{{ site.baseurl }}/assets/svg-viewer/preview/preset-builder.css" />
-  </head>
-  <body class="preset-builder-body">
-    <script>
-      window.__SVG_VIEWER_DEFAULTS__ = {{ page.svg_viewer_defaults | jsonify }};
-      window.__SVG_VIEWER_BASEURL__ = "{{ site.baseurl }}";
-    </script>
-    <main class="preset-builder">
-      <section class="preset-builder__panel">
-        <header class="preset-builder__hero">
-          <h1>SVG Viewer Preset Builder</h1>
-          <p>Adjust the options, load the preview, then copy the Liquid tag or configuration YAML for your Jekyll site.</p>
+
+<head>
+  <meta charset="utf-8" />
+  <title>SVG Viewer Preset Builder</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="{{ site.baseurl }}/assets/svg-viewer/css/svg-viewer.css" />
+  <link rel="stylesheet" href="{{ site.baseurl }}/assets/svg-viewer/preview/preset-builder.css" />
+</head>
+
+<body class="preset-builder-body">
+  <script>
+    window.__SVG_VIEWER_DEFAULTS__ = {{ page.svg_viewer_defaults | jsonify }};
+    window.__SVG_VIEWER_BASEURL__ = "{{ site.baseurl }}";
+  </script>
+  <main class="preset-builder">
+    <section class="preset-builder__panel">
+      <header class="preset-builder__hero">
+        <h1>SVG Viewer Preset Builder</h1>
+        <p>Adjust the options, load the preview, then copy the Liquid tag or configuration YAML for your Jekyll site.
+        </p>
+      </header>
+
+      <form id="preset-form" class="preset-builder__form">
+        <div class="field full">
+          <label for="field-src">SVG Source URL</label>
+          <input type="text" id="field-src" data-setting="src" placeholder="https://example.com/diagram.svg"
+            autocomplete="off" />
+        </div>
+
+        <div class="field-grid">
+          <div class="field">
+            <label for="field-height">Viewer Height</label>
+            <input type="text" id="field-height" data-setting="height" placeholder="600px" />
+          </div>
+          <div class="field">
+            <label for="field-zoom">Initial Zoom (%)</label>
+            <input type="number" id="field-zoom" data-setting="zoom" min="1" max="1600" step="1" />
+          </div>
+          <div class="field">
+            <label for="field-min-zoom">Min Zoom (%)</label>
+            <input type="number" id="field-min-zoom" data-setting="min_zoom" min="1" max="1600" step="1" />
+          </div>
+          <div class="field">
+            <label for="field-max-zoom">Max Zoom (%)</label>
+            <input type="number" id="field-max-zoom" data-setting="max_zoom" min="1" max="3200" step="1" />
+          </div>
+          <div class="field">
+            <label for="field-zoom-step">Zoom Step (%)</label>
+            <input type="number" id="field-zoom-step" data-setting="zoom_step" min="1" max="200" step="1" />
+          </div>
+        </div>
+
+        <div class="field-grid">
+          <div class="field">
+            <label for="field-pan-mode">Pan Mode</label>
+            <select id="field-pan-mode" data-setting="pan_mode">
+              <option value="">Auto (default)</option>
+              <option value="scroll">Scroll</option>
+              <option value="drag">Drag</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="field-zoom-mode">Zoom Mode</label>
+            <select id="field-zoom-mode" data-setting="zoom_mode">
+              <option value="">Super Scroll (default)</option>
+              <option value="scroll">Scroll</option>
+              <option value="click">Click</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="field-controls-position">Controls Position</label>
+            <select id="field-controls-position" data-setting="controls_position">
+              <option value="top">Top</option>
+              <option value="bottom">Bottom</option>
+              <option value="left">Left</option>
+              <option value="right">Right</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field full">
+          <label for="field-controls-buttons">Controls Buttons (comma separated)</label>
+          <input type="text" id="field-controls-buttons" data-setting="controls_buttons"
+            placeholder="both,alignleft,zoom_in,zoom_out,reset,center" />
+        </div>
+
+        <div class="field-grid">
+          <div class="field">
+            <label for="field-button-fill">Button Fill</label>
+            <input type="color" id="field-button-fill" data-setting="button_fill" />
+          </div>
+          <div class="field">
+            <label for="field-button-border">Button Border</label>
+            <input type="color" id="field-button-border" data-setting="button_border" />
+          </div>
+          <div class="field">
+            <label for="field-button-foreground">Button Foreground</label>
+            <input type="color" id="field-button-foreground" data-setting="button_foreground" />
+          </div>
+        </div>
+
+        <div class="field checkbox-field">
+          <input type="checkbox" id="field-show-coords" data-setting="show_coords" />
+          <label for="field-show-coords">Show coordinate helper button</label>
+        </div>
+
+        <div class="field full">
+          <label for="field-title">Title</label>
+          <input type="text" id="field-title" data-setting="title"
+            placeholder="Optional title displayed above the viewer" />
+        </div>
+
+        <div class="field full">
+          <label for="field-caption">Caption</label>
+          <textarea id="field-caption" data-setting="caption" rows="2"
+            placeholder="Optional caption shown below the viewer"></textarea>
+        </div>
+
+        <div class="field-grid">
+          <div class="field">
+            <label for="field-center-x">Center X</label>
+            <input type="text" id="field-center-x" data-setting="center_x" inputmode="decimal" />
+          </div>
+          <div class="field">
+            <label for="field-center-y">Center Y</label>
+            <input type="text" id="field-center-y" data-setting="center_y" inputmode="decimal" />
+          </div>
+        </div>
+      </form>
+
+      <p class="preset-builder__status" id="builder-status" role="status"></p>
+
+      <section class="preset-builder__outputs">
+        <label for="liquid-tag-output">Liquid Tag</label>
+        <textarea id="liquid-tag-output" readonly rows="3"></textarea>
+        <div class="outputs-actions">
+          <button class="btn secondary" id="copy-liquid" type="button">Copy Liquid Tag</button>
+          <button class="btn secondary" id="show-yaml" type="button">Generate YAML</button>
+        </div>
+      </section>
+    </section>
+
+    <section class="preset-builder__preview">
+      <div class="preview-card">
+        <header>
+          <h2>Live Preview</h2>
+          <p>Provide an SVG source and press “Load Preview” to render the interactive viewer.</p>
         </header>
-
-        <form id="preset-form" class="preset-builder__form">
-          <div class="field full">
-            <label for="field-src">SVG Source URL</label>
-            <input type="text" id="field-src" data-setting="src" placeholder="https://example.com/diagram.svg" autocomplete="off" />
-          </div>
-
-          <div class="field-grid">
-            <div class="field">
-              <label for="field-height">Viewer Height</label>
-              <input type="text" id="field-height" data-setting="height" placeholder="600px" />
-            </div>
-            <div class="field">
-              <label for="field-zoom">Initial Zoom (%)</label>
-              <input type="number" id="field-zoom" data-setting="zoom" min="1" max="1600" step="1" />
-            </div>
-            <div class="field">
-              <label for="field-min-zoom">Min Zoom (%)</label>
-              <input type="number" id="field-min-zoom" data-setting="min_zoom" min="1" max="1600" step="1" />
-            </div>
-            <div class="field">
-              <label for="field-max-zoom">Max Zoom (%)</label>
-              <input type="number" id="field-max-zoom" data-setting="max_zoom" min="1" max="3200" step="1" />
-            </div>
-            <div class="field">
-              <label for="field-zoom-step">Zoom Step (%)</label>
-              <input type="number" id="field-zoom-step" data-setting="zoom_step" min="1" max="200" step="1" />
-            </div>
-          </div>
-
-          <div class="field-grid">
-            <div class="field">
-              <label for="field-pan-mode">Pan Mode</label>
-              <select id="field-pan-mode" data-setting="pan_mode">
-                <option value="">Auto (default)</option>
-                <option value="scroll">Scroll</option>
-                <option value="drag">Drag</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="field-zoom-mode">Zoom Mode</label>
-              <select id="field-zoom-mode" data-setting="zoom_mode">
-                <option value="">Super Scroll (default)</option>
-                <option value="scroll">Scroll</option>
-                <option value="click">Click</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="field-controls-position">Controls Position</label>
-              <select id="field-controls-position" data-setting="controls_position">
-                <option value="top">Top</option>
-                <option value="bottom">Bottom</option>
-                <option value="left">Left</option>
-                <option value="right">Right</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="field full">
-            <label for="field-controls-buttons">Controls Buttons (comma separated)</label>
-            <input type="text" id="field-controls-buttons" data-setting="controls_buttons" placeholder="both,alignleft,zoom_in,zoom_out,reset,center" />
-          </div>
-
-          <div class="field-grid">
-            <div class="field">
-              <label for="field-button-fill">Button Fill</label>
-              <input type="color" id="field-button-fill" data-setting="button_fill" />
-            </div>
-            <div class="field">
-              <label for="field-button-border">Button Border</label>
-              <input type="color" id="field-button-border" data-setting="button_border" />
-            </div>
-            <div class="field">
-              <label for="field-button-foreground">Button Foreground</label>
-              <input type="color" id="field-button-foreground" data-setting="button_foreground" />
-            </div>
-          </div>
-
-          <div class="field checkbox-field">
-            <input type="checkbox" id="field-show-coords" data-setting="show_coords" />
-            <label for="field-show-coords">Show coordinate helper button</label>
-          </div>
-
-          <div class="field full">
-            <label for="field-title">Title</label>
-            <input type="text" id="field-title" data-setting="title" placeholder="Optional title displayed above the viewer" />
-          </div>
-
-          <div class="field full">
-            <label for="field-caption">Caption</label>
-            <textarea id="field-caption" data-setting="caption" rows="2" placeholder="Optional caption shown below the viewer"></textarea>
-          </div>
-
-          <div class="field-grid">
-            <div class="field">
-              <label for="field-center-x">Center X</label>
-              <input type="text" id="field-center-x" data-setting="center_x" inputmode="decimal" />
-            </div>
-            <div class="field">
-              <label for="field-center-y">Center Y</label>
-              <input type="text" id="field-center-y" data-setting="center_y" inputmode="decimal" />
-            </div>
-          </div>
-        </form>
-
-        <div class="preset-builder__actions">
+        <div class="preset-builder__actions preset-builder__actions--preview">
           <button id="load-preview" class="btn primary">Load Preview</button>
           <button id="capture-center" class="btn subtle" type="button">Use Current View</button>
         </div>
+        <div id="viewer-preview" class="viewer-preview"></div>
+      </div>
+    </section>
+  </main>
 
-        <p class="preset-builder__status" id="builder-status" role="status"></p>
+  <dialog id="yaml-modal">
+    <form method="dialog">
+      <header>
+        <h2>_config.yml Snippet</h2>
+        <p>Copy these defaults (excluding the SVG path and captured center) into your site configuration.</p>
+      </header>
+      <textarea id="yaml-output" rows="12" readonly></textarea>
+      <footer>
+        <button class="btn secondary" id="copy-yaml" type="button">Copy YAML</button>
+        <button class="btn primary" value="close">Close</button>
+      </footer>
+    </form>
+  </dialog>
 
-        <section class="preset-builder__outputs">
-          <label for="liquid-tag-output">Liquid Tag</label>
-          <textarea id="liquid-tag-output" readonly rows="3"></textarea>
-          <div class="outputs-actions">
-            <button class="btn secondary" id="copy-liquid" type="button">Copy Liquid Tag</button>
-            <button class="btn secondary" id="show-yaml" type="button">Generate YAML</button>
-          </div>
-        </section>
-      </section>
+  <script src="{{ site.baseurl }}/assets/svg-viewer/js/svg-viewer.js"></script>
+  <script src="{{ site.baseurl }}/assets/svg-viewer/preview/preset-builder.js"></script>
+</body>
 
-      <section class="preset-builder__preview">
-        <div class="preview-card">
-          <header>
-            <h2>Live Preview</h2>
-            <p>Provide an SVG source and press “Load Preview” to render the interactive viewer.</p>
-          </header>
-          <div id="viewer-preview" class="viewer-preview"></div>
-        </div>
-      </section>
-    </main>
-
-    <dialog id="yaml-modal">
-      <form method="dialog">
-        <header>
-          <h2>_config.yml Snippet</h2>
-          <p>Copy these defaults (excluding the SVG path and captured center) into your site configuration.</p>
-        </header>
-        <textarea id="yaml-output" rows="12" readonly></textarea>
-        <footer>
-          <button class="btn secondary" id="copy-yaml" type="button">Copy YAML</button>
-          <button class="btn primary" value="close">Close</button>
-        </footer>
-      </form>
-    </dialog>
-
-    <script src="{{ site.baseurl }}/assets/svg-viewer/js/svg-viewer.js"></script>
-    <script src="{{ site.baseurl }}/assets/svg-viewer/preview/preset-builder.js"></script>
-  </body>
 </html>
-

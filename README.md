@@ -8,7 +8,7 @@
 
    ```ruby
    # Gemfile
-   gem "jekyll-svg-viewer", github: "ttscoff/wp-svg-viewer", path: "jekyll-svg-viewer"
+   gem "jekyll-svg-viewer", github: "ttscoff/jekyll-svg-viewer"
    ```
 
 2. Enable the plugin:
@@ -31,18 +31,18 @@ Place the `svg_viewer` tag anywhere Liquid tags are supported:
 
 All shortcode options from the WordPress version are supported. Common attributes include:
 
-| Attribute            | Purpose                                                                                  |
-| -------------------- | ---------------------------------------------------------------------------------------- |
-| `src`                | **Required.** Absolute URL or site-root relative path to the SVG.                       |
-| `height`             | Viewer height (e.g. `600px`, `80vh`).                                                    |
-| `zoom`, `min_zoom`, `max_zoom`, `zoom_step` | Initial zoom, min/max bounds, and button increment (percentages). |
-| `center_x`, `center_y` | Lock the default viewport to explicit SVG coordinates.                                |
-| `show_coords`        | `true` enables the coordinate helper button.                                            |
-| `controls_position`  | `top`, `bottom`, `left`, or `right`.                                                     |
-| `controls_buttons`   | Comma-delimited layout keywords and button names (e.g. `both,alignleft,zoom_in,reset`). |
-| `button_fill`, `button_border`, `button_foreground` | Hex colors mapped to CSS custom properties for the buttons. |
-| `pan_mode`, `zoom_mode` | Advanced gesture overrides (`scroll`, `drag`, `click`).                               |
-| `title`, `caption`   | Optional markup rendered above/below the viewer wrapper.                                 |
+| Attribute                                           | Purpose                                                                                 |
+| --------------------------------------------------- | --------------------------------------------------------------------------------------- |
+| `src`                                               | **Required.** Absolute URL or site-root relative path to the SVG.                       |
+| `height`                                            | Viewer height (e.g. `600px`, `80vh`).                                                   |
+| `zoom`, `min_zoom`, `max_zoom`, `zoom_step`         | Initial zoom, min/max bounds, and button increment (percentages).                       |
+| `center_x`, `center_y`                              | Lock the default viewport to explicit SVG coordinates.                                  |
+| `show_coords`                                       | `true` enables the coordinate helper button.                                            |
+| `controls_position`                                 | `top`, `bottom`, `left`, or `right`.                                                    |
+| `controls_buttons`                                  | Comma-delimited layout keywords and button names (e.g. `both,alignleft,zoom_in,reset`). |
+| `button_fill`, `button_border`, `button_foreground` | Hex colors mapped to CSS custom properties for the buttons.                             |
+| `pan_mode`, `zoom_mode`                             | Advanced gesture overrides (`scroll`, `drag`, `click`).                                 |
+| `title`, `caption`                                  | Optional markup rendered above/below the viewer wrapper.                                |
 
 Any attribute omitted from the tag falls back to `_config.yml` defaults (see below).
 

@@ -1,10 +1,11 @@
 require "fileutils"
 require "json"
+require "set"
 
 module Jekyll
   module SvgViewer
     class AssetManager
-      ASSET_ROOT = File.expand_path("../../../../assets/svg-viewer", __dir__)
+      ASSET_ROOT = File.expand_path("../../../assets/svg-viewer", __dir__)
       OUTPUT_DIR = "assets/svg-viewer"
 
       class << self
@@ -12,7 +13,7 @@ module Jekyll
           @hooks_registered ||= false
         end
 
-        def register(site)
+        def register(_site)
           return if hooks_registered?
 
           @hooks_registered = true
@@ -27,12 +28,12 @@ module Jekyll
         end
 
         def flag_page_for_assets(site, page)
-          if page.is_a?(Hash)
-            page["svg_viewer_required"] = true
-          elsif page.respond_to?(:data)
-            page.data["svg_viewer_required"] = true
-          end
-          site.config["svg_viewer_runtime"] ||= {}
+          runtime = site.config["svg_viewer_runtime"] ||= {}
+          runtime["required_paths"] ||= Set.new
+
+          mark_page_hash!(page)
+          path = extract_path(page)
+          runtime["required_paths"] << path if path
         end
 
         def copy_assets(site)
@@ -48,7 +49,7 @@ module Jekyll
           end
         end
 
-        def locale_payload(site)
+        def locale_payload(_site)
           locales_path = File.join(ASSET_ROOT, "i18n", "locales.json")
           return {} unless File.exist?(locales_path)
 
@@ -60,7 +61,7 @@ module Jekyll
         private
 
         def ensure_asset_tags(doc)
-          return unless doc.respond_to?(:data) && doc.data["svg_viewer_required"]
+          return unless requires_assets?(doc)
           return unless doc.respond_to?(:output) && doc.output
           return unless html_output?(doc)
 
@@ -73,7 +74,8 @@ module Jekyll
               "#{match}\n<link rel=\"stylesheet\" href=\"#{css_href}\" data-svg-viewer=\"style\">"
             end
             doc.output = replaced unless replaced.nil?
-            doc.output = "<link rel=\"stylesheet\" href=\"#{css_href}\" data-svg-viewer=\"style\">\n#{doc.output}" if replaced.nil?
+            doc.output =
+              "<link rel=\"stylesheet\" href=\"#{css_href}\" data-svg-viewer=\"style\">\n#{doc.output}" if replaced.nil?
           end
 
           unless doc.output.include?(js_src)
@@ -81,7 +83,39 @@ module Jekyll
               "<script src=\"#{js_src}\" defer data-svg-viewer=\"script\"></script>\n#{match}"
             end
             doc.output = replaced unless replaced.nil?
-            doc.output = "#{doc.output}\n<script src=\"#{js_src}\" defer data-svg-viewer=\"script\"></script>" if replaced.nil?
+            doc.output =
+              "#{doc.output}\n<script src=\"#{js_src}\" defer data-svg-viewer=\"script\"></script>" if replaced.nil?
+          end
+        end
+
+        def requires_assets?(doc)
+          return true if doc.respond_to?(:data) && doc.data["svg_viewer_required"]
+
+          runtime = doc.site.config["svg_viewer_runtime"] || {}
+          required_paths = runtime["required_paths"]
+          return false unless required_paths
+
+          path = extract_path(doc)
+          required_paths.include?(path)
+        end
+
+        def mark_page_hash!(page)
+          if page.is_a?(Hash)
+            page["svg_viewer_required"] = true
+          elsif page.respond_to?(:data)
+            page.data["svg_viewer_required"] = true
+          end
+        end
+
+        def extract_path(page)
+          if page.respond_to?(:relative_path)
+            page.relative_path
+          elsif page.respond_to?(:path)
+            page.path
+          elsif page.is_a?(Hash)
+            page["path"] || page["page_path"]
+          else
+            nil
           end
         end
 

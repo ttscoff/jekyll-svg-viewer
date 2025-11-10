@@ -101,6 +101,7 @@ module Jekyll
         )
 
         wrapper_classes = build_wrapper_classes(attrs, controls, interaction)
+        main_classes = main_container_classes(controls)
         wrapper_style = build_wrapper_style(attrs)
 
         AssetManager.flag_page_for_assets(site, page)
@@ -110,11 +111,11 @@ module Jekyll
         title_markup = title_html(attrs["title"])
 
         <<~HTML
-          <div class="#{wrapper_classes}" style="#{wrapper_style}">
+          <div id="#{viewer_id}" class="#{wrapper_classes}" style="#{wrapper_style}">
             #{title_markup}
-            <div class="svg-viewer-main">
+            <div class="#{main_classes}">
               #{controls_markup}
-              <div class="svg-container" style="height: #{h(attrs['height'])}" data-viewer="#{viewer_id}">
+              <div class="svg-container" style="height: #{h(attrs['height'])}; width: 100%; max-width: 100%; min-width: 0;" data-viewer="#{viewer_id}">
                 <div class="svg-viewport" data-viewer="#{viewer_id}"></div>
               </div>
             </div>
@@ -151,8 +152,9 @@ module Jekyll
       end
 
       def merge_defaults(defaults, overrides)
-        defaults.each_with_object({}) do |(key, val), merged|
-          merged[key] = overrides.fetch(key, val)
+        overrides = overrides.dup
+        defaults.each_with_object(overrides) do |(key, val), merged|
+          merged[key] = overrides.key?(key) ? overrides[key] : val
         end
       end
 
@@ -361,11 +363,12 @@ module Jekyll
           HTML
         end.join
 
-        coord_output = if has_coords_button
-          %(<span class="coord-output" data-viewer="#{h(viewer_id)}" aria-live="polite"></span>)
-        else
-          ""
-        end
+        coord_output =
+          if has_coords_button
+            %(<span class="coord-output" data-viewer="#{h(viewer_id)}" aria-live="polite"></span>)
+          else
+            ""
+          end
 
         <<~HTML
           <div class="#{class_attribute}" data-viewer="#{h(viewer_id)}">
@@ -388,8 +391,15 @@ module Jekyll
         classes.map { |cls| h(cls) }.uniq.join(" ")
       end
 
+      def main_container_classes(controls)
+        classes = ["svg-viewer-main", "controls-position-#{controls[:position]}", "controls-align-#{controls[:alignment]}"]
+        classes.concat(controls[:styles].map { |s| "controls-style-#{s}" })
+        classes.map { |cls| h(cls) }.uniq.join(" ")
+      end
+
       def build_wrapper_style(attrs)
-        declarations = button_color_custom_properties(attrs["button_fill"], attrs["button_border"], attrs["button_foreground"])
+        declarations = ["width: 100%", "max-width: 100%", "min-width: 0"]
+        declarations.concat(button_color_custom_properties(attrs["button_fill"], attrs["button_border"], attrs["button_foreground"]))
         declarations.join("; ")
       end
 
